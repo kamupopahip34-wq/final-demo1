@@ -1,24 +1,23 @@
 
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
-  User, Task, TaskClaim, Withdrawal, CurrencySettings, AppLog, UserRole, TaskStatus, ClaimStatus, WithdrawalStatus
-} from './types';
-import { MOCK_USERS, MOCK_TASKS, MOCK_CLAIMS, MOCK_WITHDRAWALS, INITIAL_CURRENCY, COUNTRIES } from './mockData';
-import Login from './pages/Login';
-import AdminLayout from './components/AdminLayout';
-import UserLayout from './components/UserLayout';
-import AdminDashboard from './pages/admin/Dashboard';
-import AdminTasks from './pages/admin/Tasks';
-import AdminProofs from './pages/admin/Proofs';
-import AdminUsers from './pages/admin/Users';
-import AdminWithdrawals from './pages/admin/Withdrawals';
-import UserTasks from './pages/user/Tasks';
-import UserWallet from './pages/user/Wallet';
-import UserWithdraw from './pages/user/Withdraw';
-import Notifications from './components/Notifications';
+  User, Task, TaskClaim, Withdrawal, CurrencySettings, AppLog
+} from './types.ts';
+import { MOCK_USERS, MOCK_TASKS, MOCK_CLAIMS, MOCK_WITHDRAWALS, INITIAL_CURRENCY, COUNTRIES } from './mockData.ts';
+import Login from './pages/Login.tsx';
+import AdminLayout from './components/AdminLayout.tsx';
+import UserLayout from './components/UserLayout.tsx';
+import AdminDashboard from './pages/admin/Dashboard.tsx';
+import AdminTasks from './pages/admin/Tasks.tsx';
+import AdminProofs from './pages/admin/Proofs.tsx';
+import AdminUsers from './pages/admin/Users.tsx';
+import AdminWithdrawals from './pages/admin/Withdrawals.tsx';
+import UserTasks from './pages/user/Tasks.tsx';
+import UserWallet from './pages/user/Wallet.tsx';
+import UserWithdraw from './pages/user/Withdraw.tsx';
+import Notifications from './components/Notifications.tsx';
 
 const App: React.FC = () => {
-  // Persistence
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [users, setUsers] = useState<User[]>(() => {
     const saved = localStorage.getItem('tep_users');
@@ -51,7 +50,6 @@ const App: React.FC = () => {
     localStorage.setItem('tep_currency', JSON.stringify(currency));
   }, [users, tasks, claims, withdrawals, currency]);
 
-  // Currency conversion logic based on user's country
   const userCurrency = useMemo(() => {
     if (!currentUser || currentUser.role === 'ADMIN') return currency;
     const countryData = COUNTRIES.find(c => c.name === currentUser.country);
@@ -134,7 +132,7 @@ const App: React.FC = () => {
   const isAdmin = currentUser.role === 'ADMIN';
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen text-slate-900">
       {isAdmin ? (
         <AdminLayout 
           activeTab={activeTab} 
@@ -196,14 +194,13 @@ const App: React.FC = () => {
           )}
           {activeTab === 'settings' && (
             <div className="p-8 max-w-2xl mx-auto">
-              <h2 className="text-2xl font-bold mb-6">Global Settings</h2>
-              <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+              <h2 className="text-2xl font-bold mb-6 text-white">Global Settings</h2>
+              <div className="glass-card p-6 rounded-xl border border-white/20 shadow-sm">
                 <label className="block text-sm font-medium text-slate-700 mb-2">Base System Currency (USD)</label>
                 <div className="flex gap-4">
                   <input 
                     type="text" 
                     value={currency.code} 
-                    onChange={(e) => setCurrency(prev => ({ ...prev, code: e.target.value.toUpperCase() }))}
                     className="flex-1 px-4 py-2 rounded-lg border border-slate-300 outline-none"
                     placeholder="USD"
                     readOnly
