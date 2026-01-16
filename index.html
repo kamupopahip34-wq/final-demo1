@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskEarn Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --glass: rgba(255, 255, 255, 0.7);
+        --glass-border: rgba(255, 255, 255, 0.3);
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background: #0f172a;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+      .glass-card {
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+      }
+      .glass-dark {
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .mesh-bg {
+        background-color: #0f172a;
+        background-image: 
+          radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+          radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+          radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+      .blob {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: linear-gradient(180deg, rgba(59, 130, 246, 0.4) 0%, rgba(37, 99, 235, 0.4) 100%);
+        filter: blur(80px);
+        border-radius: 50%;
+        z-index: -1;
+        animation: move 25s infinite alternate;
+      }
+      .blob-2 {
+        background: linear-gradient(180deg, rgba(236, 72, 153, 0.3) 0%, rgba(219, 39, 119, 0.3) 100%);
+        animation-delay: -5s;
+        left: 50%;
+      }
+      @keyframes move {
+        from { transform: translate(-10%, -10%) scale(1); }
+        to { transform: translate(20%, 20%) scale(1.2); }
+      }
+      .perspective-3d {
+        perspective: 1000px;
+      }
+      .hover-3d:hover {
+        transform: translateY(-5px) rotateX(2deg) rotateY(1deg);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      }
+      .depth-shadow {
+        box-shadow: 
+          0 1px 1px rgba(0,0,0,0.11), 
+          0 2px 2px rgba(0,0,0,0.11), 
+          0 4px 4px rgba(0,0,0,0.11), 
+          0 8px 8px rgba(0,0,0,0.11), 
+          0 16px 16px rgba(0,0,0,0.11);
+      }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://esm.sh/react@^19.2.3/",
+        "react": "https://esm.sh/react@^19.2.3",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "recharts": "https://esm.sh/recharts@^3.6.0",
+        "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div class="mesh-bg"></div>
+    <div class="blob"></div>
+    <div class="blob blob-2" style="top: 60%; left: 10%;"></div>
+    <div id="root"></div>
+  </body>
+</html>

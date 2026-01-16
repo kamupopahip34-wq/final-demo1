@@ -1,0 +1,7 @@
+{
+  "name": "TaskEarn Pro",
+  "description": "A high-performance task-based earning platform with full admin control, user dashboard, and automated balance management.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
